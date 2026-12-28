@@ -1,4 +1,3 @@
-#pragma once
 /*
  * Copyright © 2026 Frederick Koh
  *
@@ -11,17 +10,22 @@
  * See https://unlicense.org/ for the full license text.
  */
 
-#include <GstUtils26/EnumType.h>
-#include <MetaUtils26/FixedString.h>
-#include <MetaUtils26/Property.h>
-#include <glib-object.h>
+module;
 
+#include <gst/gst.h>
+
+#include <glib-object.h>
 #include <cstddef>
 #include <limits>
 #include <string>
 #include <type_traits>
 
-namespace GstUtils26 {
+export module GstUtils26:PropDesc;
+
+import :EnumType;
+export import MetaUtils26;
+
+export namespace GstUtils26 {
 
 template <typename T, std::size_t N1, std::size_t N2>
 struct PropDesc {

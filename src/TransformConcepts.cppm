@@ -1,4 +1,3 @@
-#pragma once
 /*
  * Copyright © 2026 Frederick Koh
  *
@@ -11,11 +10,17 @@
  * See https://unlicense.org/ for the full license text.
  */
 
+module;
+
+#include <gst/gst.h>
+
 #include <gst/base/gstbasetransform.h>
-
 #include <concepts>
+#include <glib-object.h>
 
-namespace GstUtils26 {
+export module GstUtils26:TransformConcepts;
+
+export namespace GstUtils26 {
 
 // transform_caps
 template <typename T>

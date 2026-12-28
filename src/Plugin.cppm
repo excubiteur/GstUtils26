@@ -1,4 +1,3 @@
-#pragma once
 /*
  * Copyright © 2026 Frederick Koh
  *
@@ -11,11 +10,20 @@
  * See https://unlicense.org/ for the full license text.
  */
 
-#include <GstUtils26/TransformWrapper.h>
-#include <MetaUtils26/FixedString.h>
-#include <gst/gstplugin.h>
+module;
 
-namespace GstUtils26 {
+#include <gst/gst.h>
+
+#include <gst/gstplugin.h>
+#include <cstddef>
+#include <glib-object.h>
+
+export module GstUtils26:Plugin;
+
+import :TransformWrapper;
+export import MetaUtils26;
+
+export namespace GstUtils26 {
 
 template <std::size_t N1, std::size_t N2, std::size_t N3, std::size_t N4,
           std::size_t N5, std::size_t N6, std::size_t N7, std::size_t N8>

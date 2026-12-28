@@ -1,4 +1,3 @@
-#pragma once
 /*
  * Copyright © 2026 Frederick Koh
  *
@@ -11,14 +10,13 @@
  * See https://unlicense.org/ for the full license text.
  */
 
-#include <gst/base/gstbasetransform.h>
+export module GstUtils26;
 
-namespace GstUtils26 {
-
-template <typename T>
-struct TransformContainer {
-  GstBaseTransform parent;
-  T transform;
-};
-
-}  // namespace GstUtils26
+export import :EnumType;
+export import :Plugin;
+export import :PropDesc;
+export import :TransformBase;
+export import :TransformCommon;
+export import :TransformConcepts;
+export import :TransformWrapper;
+export import :Value;

@@ -1,4 +1,3 @@
-#pragma once
 /*
  * Copyright © 2026 Frederick Koh
  *
@@ -11,14 +10,19 @@
  * See https://unlicense.org/ for the full license text.
  */
 
-#include <glib-object.h>
+module;
 
+#include <gst/gst.h>
+
+#include <glib-object.h>
 #include <string>
 #include <type_traits>
 
-#include <GstUtils26/EnumType.h>
+export module GstUtils26:Value;
 
-namespace GstUtils26 {
+import :EnumType;
+
+export namespace GstUtils26 {
 
 // Read a GValue holding the GType that paramSpec<T> registers.
 template <typename T>

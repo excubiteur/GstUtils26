@@ -1,4 +1,3 @@
-#pragma once
 /*
  * Copyright © 2026 Frederick Koh
  *
@@ -11,17 +10,25 @@
  * See https://unlicense.org/ for the full license text.
  */
 
-#include <GstUtils26/PropDesc.h>
-#include <GstUtils26/TransformCommon.h>
-#include <GstUtils26/TransformConcepts.h>
-#include <GstUtils26/Value.h>
-#include <MetaUtils26/Property.h>
-#include <glib-object.h>
+module;
 
+#include <gst/gst.h>
+
+#include <glib-object.h>
 #include <boost/mp11.hpp>
 #include <meta>
 #include <string_view>
-namespace GstUtils26 {
+#include <gst/base/gstbasetransform.h>
+
+export module GstUtils26:TransformWrapper;
+
+import :PropDesc;
+import :TransformCommon;
+import :TransformConcepts;
+import :Value;
+export import MetaUtils26;
+
+export namespace GstUtils26 {
 
 namespace Private {
 consteval bool declaresFunction(std::meta::info type, std::string_view name) {

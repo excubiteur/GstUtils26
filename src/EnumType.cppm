@@ -1,4 +1,3 @@
-#pragma once
 /*
  * Copyright © 2026 Frederick Koh
  *
@@ -11,14 +10,19 @@
  * See https://unlicense.org/ for the full license text.
  */
 
-#include <glib-object.h>
+module;
 
+#include <gst/gst.h>
+
+#include <glib-object.h>
 #include <meta>
 #include <string>
 #include <type_traits>
 #include <vector>
 
-namespace GstUtils26 {
+export module GstUtils26:EnumType;
+
+export namespace GstUtils26 {
 
 namespace Private {
 

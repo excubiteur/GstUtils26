@@ -1,4 +1,3 @@
-#pragma once
 /*
  * Copyright © 2026 Frederick Koh
  *
@@ -11,13 +10,19 @@
  * See https://unlicense.org/ for the full license text.
  */
 
-#include <GstUtils26/TransformCommon.h>
-#include <MetaUtils26/FixedString.h>
-#include <MetaUtils26/Property.h>
+module;
+
+#include <gst/gst.h>
 
 #include <cstddef>
+#include <gst/base/gstbasetransform.h>
 
-namespace GstUtils26 {
+export module GstUtils26:TransformBase;
+
+import :TransformCommon;
+export import MetaUtils26;
+
+export namespace GstUtils26 {
 
 using MetaUtils26::Getter;
 using MetaUtils26::GetterSetter;
