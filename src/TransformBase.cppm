@@ -19,15 +19,16 @@ export module GstUtils26:TransformBase;
 
 import std;
 import :TransformCommon;
+import Bourgeoisie26;
 export import :Text;
 export import MetaUtils26;
 
 export namespace GstUtils26 {
 
-using MetaUtils26::Getter;
-using MetaUtils26::GetterSetter;
-using MetaUtils26::Setter;
-using MetaUtils26::SetterOnly;
+using Bourgeoisie26::Getter;
+using Bourgeoisie26::GetterSetter;
+using Bourgeoisie26::Setter;
+using Bourgeoisie26::SetterOnly;
 
 template <std::size_t N1, std::size_t N2, std::size_t N3, std::size_t N4>
 struct TransformDesc {

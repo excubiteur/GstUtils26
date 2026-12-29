@@ -26,6 +26,7 @@ import :PropDesc;
 import :TransformCommon;
 import :TransformConcepts;
 import :Value;
+import Bourgeoisie26;
 export import MetaUtils26;
 
 // Not exported: invisible to importers.
@@ -54,7 +55,7 @@ export namespace GstUtils26 {
 
 template <typename T>
 class TransformWrapper {
-  using PropList = MetaUtils26::Properties<T>;
+  using PropList = Bourgeoisie26::Properties<T>;
 
   static_assert(alignof(T) <= 2 * sizeof(void*),
                 "GObject instances cannot hold over-aligned types");

@@ -17,7 +17,9 @@ export import MetaUtils26;
 
 export namespace GstUtils26 {
 
-enum class MemoryFeature { SystemMemory, NVMM };
+// SystemMemory is plain video/x-raw. For any other memory feature, pass an
+// enumerator of your own enum, named as GStreamer spells the feature.
+enum class MemoryFeature { SystemMemory };
 
 // Enumerator names are the GStreamer format names
 enum class VideoFormat { I420, NV12, RGBA, BGRA, RGBx, BGRx, RGB, BGR, GRAY8 };
@@ -36,10 +38,11 @@ consteval std::string_view enumeratorName(E value) {
   throw "not an enumerator";
 }
 
-consteval std::string rawVideoText(MemoryFeature memory,
+template <typename Memory>
+consteval std::string rawVideoText(Memory memory,
                                    std::initializer_list<VideoFormat> formats) {
   std::string caps = "video/x-raw";
-  if (memory != MemoryFeature::SystemMemory)
+  if (enumeratorName(memory) != "SystemMemory")
     caps += std::string("(memory:") + std::string(enumeratorName(memory)) + ")";
   caps += ", format=(string){ ";
   std::string_view separator = "";
@@ -61,8 +64,8 @@ consteval std::string rawVideoText(MemoryFeature memory,
 export namespace GstUtils26 {
 
 // Raw video in any size and frame rate, as pad template caps
-template <MemoryFeature memory, VideoFormat... formats>
-  requires(sizeof...(formats) > 0)
+template <auto memory, VideoFormat... formats>
+  requires(std::is_enum_v<decltype(memory)> && sizeof...(formats) > 0)
 inline constexpr auto RawVideoCaps = [] {
   static constexpr std::size_t size =
       Private::rawVideoText(memory, {formats...}).size();
